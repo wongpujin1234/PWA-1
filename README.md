@@ -1,36 +1,120 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Virtual Production Scout PWA
 
-## Getting Started
+Installable Next.js PWA with credential authentication (email or phone + password), opaque cookie sessions, and protected post-login routes.
 
-First, run the development server:
+## Prerequisites
+
+- Node.js 20+
+- npm 10+
+- PostgreSQL 14+
+
+## Quick Start
+
+1. Copy and configure env vars:
+
+```bash
+cp .env.example .env
+```
+
+2. Install dependencies:
+
+```bash
+npm install
+```
+
+3. Create and migrate DB:
+
+```bash
+npm run db:migrate
+```
+
+4. Seed test users:
+
+```bash
+SEED_USER_PASSWORD="YourPassword123!" SEED_PHONE_PASSWORD="YourPassword123!" npm run db:seed
+```
+
+5. Start development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Auth Flow
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `/` redirects to `/login` (no session) or `/app` (valid session).
+- `/login` accepts one identifier field (email or phone) and password.
+- `POST /api/auth/login` verifies credentials and sets httpOnly session cookie.
+- `/app` is protected by middleware + server layout validation.
+- `POST /api/auth/logout` clears cookie and session.
+- `GET /api/auth/me` returns current user for client bootstrap.
 
-## Learn More
+## API Contract
 
-To learn more about Next.js, take a look at the following resources:
+- `POST /api/auth/login`
+  - request: `{ "identifier": "user@company.com", "password": "..." }`
+  - 200 on success with `{ ok, user }`
+  - 400 on validation errors
+  - 401 on invalid credentials (generic message)
+- `POST /api/auth/logout`
+  - clears session and returns `{ "ok": true }`
+- `GET /api/auth/me`
+  - 200 with user when authenticated
+  - 401 when unauthenticated
+- `GET /api/health`
+  - 200 if app and DB are healthy
+  - 503 if DB is unreachable
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Database
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Prisma schema includes:
 
-## Deploy on Vercel
+- `User`: `id`, `email?`, `phone?`, `passwordHash`, timestamps
+- `Session`: opaque `sessionTokenHash`, `userId`, `expiresAt`, timestamps
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Notes:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Phone values are normalized to E.164 server-side.
+- Set `DEFAULT_PHONE_REGION` in `.env` for local-format parsing behavior.
+
+## PWA Setup
+
+- Manifest: `public/manifest.webmanifest`
+- Icons: `public/icons/icon-192.svg`, `public/icons/icon-512.svg`
+- Service worker: `public/sw.js`, auto-registered on client
+
+Caching rules:
+
+- No SW handling for `/api/*` requests
+- No SW caching for protected `/app` routes
+- Basic static cache for login shell and manifest assets
+
+## Security Defaults
+
+- Password hashing via `argon2`
+- Opaque server-side sessions in httpOnly cookie
+- `Secure` cookie in production, `SameSite=Lax`
+- Generic login error message (prevents user enumeration hints)
+- Baseline security headers in `next.config.ts`
+
+## Deploy
+
+- Set runtime env vars in your host (Vercel/Neon/Supabase/etc.)
+- Run migrations in CI or deploy pipeline:
+
+```bash
+npm run db:deploy
+```
+
+- Do not run migrations in `postinstall`.
+
+## Helpful Scripts
+
+- `npm run dev` - start local app
+- `npm run lint` - lint code
+- `npm run db:generate` - generate Prisma client
+- `npm run db:migrate` - create/apply local migrations
+- `npm run db:deploy` - deploy migrations in CI/prod
+- `npm run db:seed` - seed test users

@@ -1,0 +1,36 @@
+0 verbose cli /home/wongpujin1234/.nvm/versions/node/v24.12.0/bin/node /home/wongpujin1234/.nvm/versions/node/v24.12.0/lib/node_modules/npm/bin/npm-cli.js
+1 info using npm@11.6.2
+2 info using node@v24.12.0
+3 silly config load:file:/home/wongpujin1234/.nvm/versions/node/v24.12.0/lib/node_modules/npm/npmrc
+4 silly config load:file:/home/wongpujin1234/projects/PWA-1/.npmrc
+5 silly config load:file:/home/wongpujin1234/.npmrc
+6 silly config load:file:/home/wongpujin1234/.nvm/versions/node/v24.12.0/etc/npmrc
+7 verbose title npm exec create-next-app@latest /home/wongpujin1234/projects/PWA-1 --typescript --tailwind --eslint --app --no-src-dir --import-alias @/* --turbopack --yes
+8 verbose argv "exec" "--" "create-next-app@latest" "/home/wongpujin1234/projects/PWA-1" "--typescript" "--tailwind" "--eslint" "--app" "--no-src-dir" "--import-alias" "@/*" "--turbopack" "--yes"
+9 verbose logfile logs-max:10 dir:/home/wongpujin1234/projects/PWA-1/.npm-cache/_logs/2026-03-26T10_00_53_478Z-
+10 verbose logfile /home/wongpujin1234/projects/PWA-1/.npm-cache/_logs/2026-03-26T10_00_53_478Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:2348810240 maxSize:587202560 maxEntrySize:293601280
+13 http fetch GET 200 https://registry.npmjs.org/create-next-app 1383ms (cache miss)
+14 silly packumentCache heap:2348810240 maxSize:587202560 maxEntrySize:293601280
+15 silly packumentCache heap:2348810240 maxSize:587202560 maxEntrySize:293601280
+16 warn exec The following package was not found and will be installed: create-next-app@16.2.1
+17 silly idealTree buildDeps
+18 silly fetch manifest create-next-app@16.2.1
+19 silly packumentCache full:https://registry.npmjs.org/create-next-app cache-miss
+20 http fetch GET 200 https://registry.npmjs.org/create-next-app 971ms (cache miss)
+21 silly packumentCache full:https://registry.npmjs.org/create-next-app set size:undefined disposed:false
+22 silly placeDep ROOT create-next-app@16.2.1 OK for:  want: 16.2.1
+23 silly reify moves {}
+24 silly audit bulk request { 'create-next-app': [ '16.2.1' ] }
+25 http cache create-next-app@https://registry.npmjs.org/create-next-app/-/create-next-app-16.2.1.tgz 0ms (cache hit)
+26 silly tarball no local data for create-next-app@https://registry.npmjs.org/create-next-app/-/create-next-app-16.2.1.tgz. Extracting by manifest.
+27 http fetch POST 200 https://registry.npmjs.org/-/npm/v1/security/advisories/bulk 407ms
+28 silly audit report {}
+29 http fetch GET 200 https://registry.npmjs.org/create-next-app/-/create-next-app-16.2.1.tgz 679ms (cache miss)
+30 verbose cwd /home/wongpujin1234/projects/PWA-1
+31 verbose os Linux 6.6.87.2-microsoft-standard-WSL2
+32 verbose node v24.12.0
+33 verbose npm  v11.6.2
+34 verbose exit 1
+35 verbose code 1
