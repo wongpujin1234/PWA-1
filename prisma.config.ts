@@ -3,21 +3,15 @@
 import "dotenv/config";
 import { defineConfig } from "prisma/config";
 
-if (!process.env.DATABASE_URL) {
-  throw new Error("DATABASE_URL is required");
-}
-
-if (!process.env.DIRECT_URL) {
-  throw new Error("DIRECT_URL is required");
-}
-
+// Do not throw when DATABASE_URL / DIRECT_URL are unset: `prisma generate` (e.g. Vercel
+// postinstall) only needs the schema file; real URLs are required at migrate/runtime.
 export default defineConfig({
   schema: "prisma/schema.prisma",
   migrations: {
     path: "prisma/migrations",
   },
   datasource: {
-    url: process.env.DATABASE_URL,
-    directUrl: process.env.DIRECT_URL,
+    url: process.env.DATABASE_URL ?? "",
+    directUrl: process.env.DIRECT_URL ?? "",
   },
 });
