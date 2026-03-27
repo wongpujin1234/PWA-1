@@ -5,31 +5,27 @@ import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
 
+const SEED_EMAIL = "wong.pujin@belive.my";
+const SEED_PHONE = "+60189430511";
+
 async function main() {
-  const emailPassword = process.env.SEED_USER_PASSWORD ?? "ChangeMe123!";
-  const phonePassword = process.env.SEED_PHONE_PASSWORD ?? "ChangeMe123!";
-  const normalizedPhone = "+15551234567";
+  const password =
+    process.env.SEED_USER_PASSWORD ??
+    process.env.SEED_PHONE_PASSWORD ??
+    "ChangeMe123!";
 
-  const [emailPasswordHash, phonePasswordHash] = await Promise.all([
-    argon2.hash(emailPassword),
-    argon2.hash(phonePassword),
-  ]);
+  const passwordHash = await argon2.hash(password);
 
   await prisma.user.upsert({
-    where: { email: "demo@company.com" },
-    update: { passwordHash: emailPasswordHash },
-    create: {
-      email: "demo@company.com",
-      passwordHash: emailPasswordHash,
+    where: { email: SEED_EMAIL },
+    update: {
+      phone: SEED_PHONE,
+      passwordHash,
     },
-  });
-
-  await prisma.user.upsert({
-    where: { phone: normalizedPhone },
-    update: { passwordHash: phonePasswordHash },
     create: {
-      phone: normalizedPhone,
-      passwordHash: phonePasswordHash,
+      email: SEED_EMAIL,
+      phone: SEED_PHONE,
+      passwordHash,
     },
   });
 }
